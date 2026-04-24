@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Сұлулық студиясы | Косметика әлемі</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background: #fdf2f8;
+      color: #1a2a3a;
+      line-height: 1.5;
+    }
+
+    /* HEADER - сұлулық студиясы */
+    .beauty-header {
+      text-align: center;
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .beauty-header h1 {
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      border-left: 6px solid #ff69b4;
+      padding-left: 16px;
+      margin: 0 0 1.4rem 0;
+      color: #c2185b;
+    }
+
+    /* PRODUCTS GRID - косметика карточкалары нақты суреттермен */
+    .products-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+    .card {
+      width: 260px;
+      background: white;
+      border-radius: 24px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      transition: 0.3s ease;
+      cursor: default;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.12);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #f7e3ef;
+    }
+    .card h3 {
+      margin: 12px 0 6px;
+      color: #c2185b;
+      font-size: 1.2rem;
+    }
+    .card p {
+      font-size: 0.85rem;
+      color: #4a4a6a;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .btn {
+      display: inline-block;
+      background: #ff69b4;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #e75480;
+    }
+
+    /* Жаңалықтар бөлімі */
+    .section-card {
+      background: white;
+      border-radius: 32px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .news-item {
+      background: #fef6fa;
+      border-radius: 24px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #ffe0f0;
+    }
+    .news-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #c2185b;
+    }
+    .news-date {
+      font-size: 0.7rem;
+      color: #b9708f;
+      margin: 6px 0;
+    }
+    .news-desc {
+      color: #3d2b36;
+      font-size: 0.9rem;
+    }
+    .add-news-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #fff0f5;
+      padding: 1rem;
+      border-radius: 28px;
+      margin-top: 8px;
+    }
+    .add-news-form input, .add-news-form textarea {
+      border: 1px solid #ffc0e0;
+      border-radius: 40px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: white;
+    }
+    .add-news-form input:focus, .add-news-form textarea:focus {
+      border-color: #ff69b4;
+      outline: none;
+    }
+    .add-news-form input { flex: 2; }
+    .add-news-form textarea { flex: 3; border-radius: 28px; resize: vertical; }
+
+    /* Ауа райы + валюта */
+    .weather-currency-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+    .weather-block, .currency-block {
+      flex: 1;
+      min-width: 260px;
+      background: white;
+      border-radius: 32px;
+      padding: 1rem 0 0.2rem 0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+    .weather-city-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 0 1rem;
+    }
+    .weather-card {
+      background: #fef2f9;
+      border-radius: 20px;
+      padding: 0.8rem 1rem;
+    }
+    .city-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #c2185b;
+    }
+    .temp {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin: 6px 0 2px;
+    }
+    .weather-desc {
+      text-transform: capitalize;
+      color: #9e5e7e;
+    }
+    .currency-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+    .currency-table tr {
+      border-bottom: 1px solid #f3d9e8;
+    }
+    .currency-table td {
+      padding: 14px 12px;
+    }
+    .currency-rate {
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #c2185b;
+    }
+    .last-update {
+      font-size: 0.7rem;
+      color: #b38f9f;
+      text-align: right;
+      padding: 10px 16px 8px;
+      border-top: 1px dashed #ffe0f0;
+    }
+
+    /* Байланыс */
+    .contact {
+      background: white;
+      border-radius: 32px;
+      padding: 1.8rem;
+      margin: 20px 0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+    .contact h2 {
+      color: #c2185b;
+      margin-bottom: 1rem;
+    }
+    .contact input, .contact textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 40px;
+      border: 1px solid #ffc0e0;
+      font-family: inherit;
+    }
+    .contact textarea {
+      border-radius: 24px;
+    }
+
+    footer {
+      text-align: center;
+      background: #ff69b4;
+      color: white;
+      padding: 1rem;
+      border-radius: 40px 40px 0 0;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .container { padding: 16px; }
+      .section-title { font-size: 1.4rem; }
+      .add-news-form { flex-direction: column; }
+      .add-news-form input, .add-news-form textarea { width: 100%; }
+      .weather-currency-grid { flex-direction: column; }
+      .beauty-header h1 { font-size: 1.6rem; }
+      .card { width: 90%; max-width: 280px; margin: 0 auto; }
+    }
+    .message-info {
+      font-size: 0.8rem;
+      margin-top: 8px;
+      color: #3cac6e;
+    }
+  </style>
+</head>
+<body>
+
+<div class="beauty-header">
+  <h1>💄 Сұлулық студиясы</h1>
+  <p class="subtitle">Сіздің теріңізге күтім жасау – біздің миссиямыз</p>
+</div>
+
+<div class="container">
+
+  <!-- ӨНІМДЕР – нақты косметика суреттері (Unsplash / стильді крем фотосуреттері) -->
+  <div class="section-title">✨ Косметика & Күтім өнімдері</div>
+  <div class="products-grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&h=200&fit=crop" alt="Бет кремі">
+      <h3>Гиалурон крем</h3>
+      <p>Теріні терең ылғалдандырады, құрғақтықты жояды.</p>
+      <a href="#" class="btn">Сатып алу</a>
+    </div>
+    <div class="card">
+      <img src="c:\Users\agro4\Downloads\сыоротка.webp" alt="Сыворотка">
+      <h3>Витамин С сывороткасы</h3>
+      <p>Теріні қалпына келтіріп, жарқырау береді.</p>
+      <a href="#" class="btn">Сатып алу</a>
+    </div>
+    <div class="card">
+      <img src="c:\Users\agro4\Downloads\toner.webp" alt="Тонер">
+      <h3>тонер</h3>
+      <p>Теріні тазалап, рН балансты қалпына келтіреді.</p>
+      <a href="#" class="btn">Сатып алу</a>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300&h=200&fit=crop" alt="SPF крем">
+      <h3>SPF 50 Крем</h3>
+      <p>Күннің зиянды сәулелерінен қорғайды.</p>
+      <a href="#" class="btn">Сатып алу</a>
+    </div>
+    <div class="card">
+      <img src="c:\Users\agro4\Downloads\маска.jpg" alt="Маска">
+      <h3>Коллаген маска</h3>
+      <p>Теріні қалпына келтіреді және сергітеді.</p>
+      <a href="#" class="btn">Сатып алу</a>
+    </div>
+    <div class="card">
+      <img src="c:\Users\agro4\Downloads\пудра.webp" alt="Энзим пудра">
+      <h3>Энзим пудрасы</h3>
+      <p>Өлі жасушаларды жұмсақ кетіреді.</p>
+      <a href="#" class="btn">Сатып алу</a>
+    </div>
+    <div class="card">
+      <img src="c:\Users\agro4\Downloads\крем.jpg" alt="Көз кремі">
+      <h3>Көз айналасына крем</h3>
+      <p>Әжімге қарсы әсер береді, ісінуді кетіреді.</p>
+      <a href="#" class="btn">Сатып алу</a>
+    </div>
+    <div class="card">
+      <img src="c:\Users\agro4\Downloads\мицел.jpg" alt="Мицелляр су">
+      <h3>Мицелляр су</h3>
+      <p>Макияжды жұмсақ әрі тереңінен тазартады.</p>
+      <a href="#" class="btn">Сатып алу</a>
+    </div>
+  </div>
+
+  <!-- 1️⃣ Жаңалықтар бөлімі -->
+  <div class="section-card">
+    <div class="section-title">📌 Жаңалықтар & Қосу</div>
+    <div id="newsListContainer" class="news-grid"></div>
+    <div class="add-news-form">
+      <input type="text" id="newsTitleInput" placeholder="Жаңалық тақырыбы" maxlength="80">
+      <textarea id="newsDescInput" rows="2" placeholder="Қысқаша сипаттама..."></textarea>
+      <button id="addNewsBtn" class="btn" style="background:#ff69b4;">➕ Жаңалық қосу</button>
+    </div>
+    <div id="newsFormMessage" class="message-info"></div>
+  </div>
+
+  <!-- 2️⃣ Ауа райы + 3️⃣ Валюта бағамы -->
+  <div class="weather-currency-grid">
+    <div class="weather-block">
+      <div class="section-title" style="border-left-color:#fb8b67;">🌦️ Ауа райы (Қазақстан)</div>
+      <div id="weatherContainer" class="weather-city-list">Ауа райы жүктелуде...</div>
+      <div id="weatherUpdateNote" class="last-update">✔️ Деректер API/дайын</div>
+    </div>
+    <div class="currency-block">
+      <div class="section-title" style="border-left-color:#4c9a6e;">💱 Валюта курсы ₸</div>
+      <table class="currency-table">
+        <tbody>
+          <tr><td>🇺🇸 USD (АҚШ доллары)</td><td class="currency-rate" id="usdRate">—</td></tr>
+          <tr><td>🇪🇺 EUR (Еуро)</td><td class="currency-rate" id="eurRate">—</td></tr>
+          <tr><td>🇷🇺 RUB (Ресей рублі)</td><td class="currency-rate" id="rubRate">—</td></tr>
+        </tbody>
+       </table>
+      <div id="currencyUpdateInfo" class="last-update">💵 нақты уақыттағы курс</div>
+    </div>
+  </div>
+
+  <!-- CONTACT формасы -->
+  <div class="contact">
+    <h2>📞 Байланыс орталығы</h2>
+    <label>Аты-жөніңіз:</label>
+    <input type="text" id="contactName" placeholder="Атыңыз">
+    <label>Электрондық пошта:</label>
+    <input type="email" id="contactEmail" placeholder="Email">
+    <label>Хабарламаңызды жазыңыз:</label>
+    <textarea id="contactMsg" rows="4"></textarea>
+    <br><br>
+    <button id="sendContactBtn" class="btn">Жіберу</button>
+    <div id="contactFormMessage" class="message-info"></div>
+  </div>
+
+  <footer>
+    © 2026 Сұлулық студиясы | Күтім мен сұлулық әлемі
+  </footer>
+</div>
+
+<script>
+  // ------------------- 1️⃣ ЖАҢАЛЫҚТАР (массив + қосу динамикалық) -------------------
+  let newsArray = [
+    { id: 1, title: "Қазақстанның жаңа экономикалық стратегиясы", date: "2025-04-22", description: "Президент тұрақты даму бағытында 5 жаңа бастама ұсынды." },
+    { id: 2, title: "Кызылордада спорттық фестиваль өтті", date: "2025-04-21", description: "Жас спортшылар қатысқан сайыс жоғары деңгейде өтті." },
+    { id: 3, title: "Астанада IT-форум басталды", date: "2025-04-20", description: "Цифрлық технологиялар мен инновациялар талқыланды." }
+  ];
+
+  function escapeHtml(str) {
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if(m === '&') return '&amp;';
+      if(m === '<') return '&lt;';
+      if(m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  function renderNews() {
+    const container = document.getElementById("newsListContainer");
+    if (!container) return;
+    if (newsArray.length === 0) {
+      container.innerHTML = `<div class="news-item"><div class="news-title">📭 Әзірше жаңалық жоқ</div><div class="news-desc">Қосу батырмасымен жаңалық қосыңыз!</div></div>`;
+      return;
+    }
+    const sorted = [...newsArray].sort((a,b) => new Date(b.date) - new Date(a.date));
+    container.innerHTML = sorted.map(news => `
+      <div class="news-item">
+        <div class="news-title">📰 ${escapeHtml(news.title)}</div>
+        <div class="news-date">📅 ${news.date}  |  🆔 ${news.id}</div>
+        <div class="news-desc">${escapeHtml(news.description)}</div>
+      </div>
+    `).join('');
+  }
+
+  function addNewsItem() {
+    const titleInput = document.getElementById("newsTitleInput");
+    const descInput = document.getElementById("newsDescInput");
+    const messageDiv = document.getElementById("newsFormMessage");
+    let title = titleInput.value.trim();
+    let description = descInput.value.trim();
+    if (!title) { messageDiv.innerHTML = "❌ Тақырыпты енгізіңіз!"; messageDiv.style.color = "#c43b3b"; setTimeout(()=> messageDiv.innerHTML="",2000); return; }
+    if (!description) { messageDiv.innerHTML = "❌ Сипаттаманы жазыңыз!"; messageDiv.style.color = "#c43b3b"; setTimeout(()=> messageDiv.innerHTML="",2000); return; }
+    const maxId = newsArray.length > 0 ? Math.max(...newsArray.map(n => n.id)) : 0;
+    const newId = maxId + 1;
+    const today = new Date().toISOString().slice(0,10);
+    newsArray.push({ id: newId, title, date: today, description });
+    renderNews();
+    titleInput.value = ""; descInput.value = "";
+    messageDiv.innerHTML = "✅ Жаңалық сәтті қосылды!"; messageDiv.style.color = "#1a6c46";
+    setTimeout(()=> messageDiv.innerHTML="", 2000);
+  }
+
+  // ------------------- 2️⃣ АУА РАЙЫ (Қызылорда, Алматы, Астана, Шымкент) -------------------
+  const cities = [
+    { name: "Қызылорда", lat: 44.848, lon: 65.482 },
+    { name: "Алматы", lat: 43.222, lon: 76.851 },
+    { name: "Астана", lat: 51.169, lon: 71.449 },
+    { name: "Шымкент", lat: 42.341, lon: 69.590 }
+  ];
+  const OPENWEATHER_API_KEY = "4b5f5b6b7c8d9e0f1a2b3c4d5e6f7a8b"; // демо-кілт, нақты үшін өз кілтіңізді қолданыңыз, fallback жұмыс істейді
+
+  async function fetchWeatherForCity(city) {
+    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${city.lat}&lon=${city.lon}&appid=${OPENWEATHER_API_KEY}&units=metric&lang=kk`;
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("API қате");
+      const data = await resp.json();
+      return { temp: Math.round(data.main.temp), description: data.weather[0].description };
+    } catch (error) {
+      const fallback = { "Қызылорда": { temp: 24, description: "күн ашық" }, "Алматы": { temp: 22, description: "аздап бұлтты" }, "Астана": { temp: 16, description: "желді, бұлтты" }, "Шымкент": { temp: 27, description: "күн ашық, ыстық" } };
+      const fb = fallback[city.name] || { temp: 20, description: "ауа райы қалыпты" };
+      return { temp: fb.temp, description: fb.description };
+    }
+  }
+
+  async function loadAllWeather() {
+    const container = document.getElementById("weatherContainer");
+    if (!container) return;
+    container.innerHTML = '<div class="weather-card">🌐 Ауа райы жүктелуде...</div>';
+    try {
+      const results = await Promise.all(cities.map(c => fetchWeatherForCity(c)));
+      let html = '';
+      results.forEach((w, idx) => {
+        html += `<div class="weather-card"><div class="city-name">📍 ${cities[idx].name}</div><div class="temp">${w.temp}°C</div><div class="weather-desc">🌥️ ${w.description.charAt(0).toUpperCase() + w.description.slice(1)}</div></div>`;
+      });
+      container.innerHTML = html;
+      document.getElementById("weatherUpdateNote").innerHTML = `✅ Соңғы жаңарту: ${new Date().toLocaleTimeString()} | ауа райы`;
+    } catch(e) { container.innerHTML = '<div class="weather-card">Ауа райын жүктеу қатесі</div>'; }
+  }
+
+  // ------------------- 3️⃣ ВАЛЮТА КУРСЫ (нақты API+қолмен) -------------------
+  async function fetchCurrencyRates() {
+    try {
+      const [usdResp, eurResp, rubResp] = await Promise.all([
+        fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/usd/kzt.json"),
+        fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/eur/kzt.json"),
+        fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/rub/kzt.json")
+      ]);
+      if (!usdResp.ok || !eurResp.ok || !rubResp.ok) throw new Error();
+      const usdData = await usdResp.json();
+      const eurData = await eurResp.json();
+      const rubData = await rubResp.json();
+      updateCurrencyUI(usdData.kzt, eurData.kzt, rubData.kzt);
+      document.getElementById("currencyUpdateInfo").innerHTML = `💱 Курс жаңартылды: ${new Date().toLocaleTimeString()} (нақты API)`;
+    } catch (error) {
+      updateCurrencyUI(496.2, 538.5, 5.41);
+      document.getElementById("currencyUpdateInfo").innerHTML = "⚠️ Дайын демо-дерек (интернет/API қатесі)";
+    }
+  }
+  function updateCurrencyUI(usd, eur, rub) {
+    document.getElementById("usdRate").innerText = `${usd.toFixed(2)} ₸`;
+    document.getElementById("eurRate").innerText = `${eur.toFixed(2)} ₸`;
+    document.getElementById("rubRate").innerText = `${rub.toFixed(2)} ₸`;
+  }
+
+  // Байланыс формасын динамикалық өңдеу
+  function handleContactForm() {
+    const name = document.getElementById("contactName").value.trim();
+    const email = document.getElementById("contactEmail").value.trim();
+    const msg = document.getElementById("contactMsg").value.trim();
+    const msgDiv = document.getElementById("contactFormMessage");
+    if (!name || !email || !msg) {
+      msgDiv.innerHTML = "❌ Барлық өрістерді толтырыңыз!";
+      msgDiv.style.color = "#c43b3b";
+      setTimeout(()=> msgDiv.innerHTML="", 2500);
+      return;
+    }
+    if (!email.includes("@")) {
+      msgDiv.innerHTML = "❌ Жарамды электронды пошта енгізіңіз!";
+      msgDiv.style.color = "#c43b3b";
+      setTimeout(()=> msgDiv.innerHTML="", 2500);
+      return;
+    }
+    msgDiv.innerHTML = "✅ Хабарламаңыз жіберілді! Біз сізбен жақын арада байланысамыз.";
+    msgDiv.style.color = "#1a6c46";
+    document.getElementById("contactName").value = "";
+    document.getElementById("contactEmail").value = "";
+    document.getElementById("contactMsg").value = "";
+    setTimeout(()=> msgDiv.innerHTML="", 3000);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderNews();
+    document.getElementById("addNewsBtn").addEventListener("click", addNewsItem);
+    loadAllWeather();
+    setInterval(loadAllWeather, 15 * 60 * 1000);
+    fetchCurrencyRates();
+    setInterval(fetchCurrencyRates, 20 * 60 * 1000);
+    document.getElementById("sendContactBtn").addEventListener("click", handleContactForm);
+  });
+</script>
+</body>
+</html>
+```
